@@ -6,59 +6,56 @@
     <title>Broadway Deli Menu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Custom font for a more appealing look */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f0f2f5; /* Slightly darker light gray background */
+            background-color: #f0f2f5;
         }
-        /* Custom styles for better visual appeal */
         .menu-category-card {
             background-color: #ffffff;
-            border-radius: 0.75rem; /* rounded-xl */
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Stronger shadow */
+            border-radius: 0.75rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
             transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-            border-left: 8px solid; /* Placeholder for category-specific color */
+            border: 4px solid; /* full frame border */
         }
         .menu-category-card:hover {
-            transform: translateY(-7px); /* Slightly more lift on hover */
-            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2); /* More prominent shadow on hover */
+            transform: translateY(-7px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
         }
         .menu-item-name {
-            color: #2d3748; /* Darker text for item names */
-            font-weight: 800; /* Extra-bold font for names */
-            display: flex; /* Use flexbox to align name and price */
-            justify-content: space-between; /* Space out name and price */
-            align-items: baseline; /* Align text baselines */
-            font-family: 'Playfair Display', serif; /* A more elegant font for names */
-            letter-spacing: -0.02em; /* Slightly tighter letter spacing for a refined look */
+            color: #2d3748;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
         }
         .menu-item-price {
-            color: #e53e3e; /* A slightly deeper red for prices */
-            font-weight: 800; /* Extra bold price */
-            font-size: 1.1rem; /* Slightly larger price */
-            margin-left: 1rem; /* Add some space between name and price */
-            flex-shrink: 0; /* Prevent price from shrinking */
+            color: #e53e3e;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-left: 1rem;
+            flex-shrink: 0;
         }
         .menu-item-description {
-            color: #6b7280; /* Medium gray for descriptions */
-            font-size: 0.85rem; /* Slightly smaller description text */
-            line-height: 1.3; /* Tighter line height for descriptions */
+            color: #6b7280;
+            font-size: 0.85rem;
+            line-height: 1.3;
         }
         /* Specific border colors for each category */
-        .wraps-border { border-color: #f56565; /* Lighter red */ }
-        .subs-border { border-color: #63b3ed; /* Lighter blue */ }
-        .tacos-burritos-border { border-color: #68d391; /* Lighter green */ }
-        .sandwiches-burgers-border { border-color: #f6ad55; /* Lighter amber */ }
+        .wraps-border { border-color: #f56565; }
+        .subs-border { border-color: #63b3ed; }
+        .tacos-burritos-border { border-color: #68d391; }
+        .sandwiches-burgers-border { border-color: #f6ad55; }
 
-        /* General adjustments for tighter layout */
         .space-y-0-5 > :not([hidden]) ~ :not([hidden]) {
             --tw-space-y-reverse: 0;
             margin-top: calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));
             margin-bottom: calc(0.125rem * var(--tw-space-y-reverse));
         }
         .pb-0-25 {
-            padding-bottom: 0.125rem; /* Even smaller padding-bottom */
+            padding-bottom: 0.125rem;
         }
     </style>
 </head>
@@ -67,10 +64,11 @@
         <header class="text-center mb-6">
             <h1 class="text-5xl sm:text-6xl font-extrabold text-white mb-4 rounded-lg p-2 bg-gradient-to-r from-red-600 to-orange-600 shadow-xl tracking-wide">BOARDWALK DELI</h1>
             <p class="text-xl sm:text-2xl text-gray-700 font-bold italic font-serif">Freshly prepared, just for you!</p>
-            <p class="text-lg text-red-900 font-medium mt-2">🕒 Monday-Friday: 10AM - 6PM</p>
+            <p class="text-lg text-red-600 font-medium mt-2">🕒 Open Daily: 10AM - 9PM</p>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Wraps -->
             <section class="menu-category-card wraps-border p-4">
                 <h2 class="text-3xl font-bold text-gray-800 mb-3 flex items-center">
                     <span class="mr-3 text-4xl">🥙</span> Wraps
@@ -95,11 +93,14 @@
                 </ul>
             </section>
 
+            <!-- Subs -->
             <section class="menu-category-card subs-border p-4">
                 <h2 class="text-3xl font-bold text-gray-800 mb-3 flex items-center">
                     <span class="mr-3 text-4xl">🥪</span> Subs
                 </h2>
-                <ul class="space-y-0-5"> <li class="pb-0-25 border-b border-gray-200 last:border-b-0"> <p class="menu-item-name text-base">Ham Sub<span class="menu-item-price">$7.99</span></p>
+                <ul class="space-y-0-5">
+                    <li class="pb-0-25 border-b border-gray-200 last:border-b-0">
+                        <p class="menu-item-name text-base">Ham Sub<span class="menu-item-price">$7.99</span></p>
                         <p class="menu-item-description text-xs">Ham, cheese, lettuce, tomato, pickles, mayo.</p>
                     </li>
                     <li class="pb-0-25 border-b border-gray-200 last:border-b-0">
@@ -129,11 +130,14 @@
                 </ul>
             </section>
 
+            <!-- Tacos & Burritos -->
             <section class="menu-category-card tacos-burritos-border p-4">
                 <h2 class="text-3xl font-bold text-gray-800 mb-3 flex items-center">
                     <span class="mr-3 text-4xl">🌮</span> Tacos & Burritos
                 </h2>
-                <ul class="space-y-1"> <li class="pb-0.5 border-b border-gray-200 last:border-b-0"> <p class="menu-item-name text-lg">Hard Shell Taco (3)<span class="menu-item-price">$7.99</span></p>
+                <ul class="space-y-1">
+                    <li class="pb-0.5 border-b border-gray-200 last:border-b-0">
+                        <p class="menu-item-name text-lg">Hard Shell Taco (3)<span class="menu-item-price">$7.99</span></p>
                         <p class="menu-item-description">Beef, lettuce, tomato, sour cream, cheese.</p>
                     </li>
                     <li class="pb-0.5 border-b border-gray-200 last:border-b-0">
@@ -152,7 +156,6 @@
                         <p class="menu-item-name text-lg">Nacho Supreme<span class="menu-item-price">$7.99</span></p>
                         <p class="menu-item-description">Chips, beef, beans, nacho cheese, tomato, onion.</p>
                     </li>
-
 					<li class="pb-0.5 border-b border-gray-200 last:border-b-0">
                         <p class="menu-item-name text-lg">Double Decker Taco (3)<span class="menu-item-price">$8.99</span></p>
                         <p class="menu-item-description">Tomato, onion, lettus, sour cream.</p>
@@ -165,14 +168,10 @@
                 </ul>
             </section>
         </div>
-		
-		<footer class="text-center mt-8 pt-6 border-t-2 border-dashed border-gray-300">
-            <p class="text-2xl font-bold text-orange-600">
-                ⭐ Make it a Combo! ⭐
-            </p>
-            <p class="text-xl text-gray-700 mt-2">
-                Add chips and any size Fountain Drink for only <span class="font-extrabold text-red-600">$1.50</span>
-            </p>
+
+        <footer class="text-center mt-8 pt-6 border-t-2 border-dashed border-gray-300">
+            <p class="text-2xl font-bold text-orange-600">⭐ Make it a Combo! ⭐</p>
+            <p class="text-xl text-gray-700 mt-2">Add chips and any size Fountain Drink for only <span class="font-extrabold text-red-600">$1.50</span></p>
         </footer>
     </div>
 </body>
